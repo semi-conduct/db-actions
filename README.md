@@ -60,4 +60,26 @@ for **MySQL / RDS MySQL**.
 - Terraform state (encrypted backend)
 - Git version control
 - Pull request approval history
-<!-- END_TF_DOCS -->
+
+## Example:
+```hcl
+  module "mysql" {
+    source = "git::https://github.com/semi-conduct/db-actions.git?ref=v0.1.0"
+
+    db_host         = "mysql.local"
+    privileges_user = "root"
+    privileges_pass = "123"
+
+    mysql_users = {
+      test = {
+        db_grants  = ["SELECT", "CREATE", "DROP"]
+        databases  = ["testdb", "sampledb"]
+        tls_option = "SSL"
+      }
+      google = {
+        global_grants = ["ALL PRIVILEGES"]
+      }
+    }
+  }
+```
+<!-- END_TF_DOCS --> 
