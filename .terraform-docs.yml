@@ -1,0 +1,39 @@
+formatter: markdown table
+
+version: ">= 0.16.0"
+
+header-from: .docs/.README.header.md
+footer-from: .docs/.README.footer.md
+
+recursive:
+  enabled: false
+
+sections:
+  show: all
+#   hide:
+#     - providers
+
+output:
+  file: README.md
+  mode: replace
+  template: |-
+    <!-- BEGIN_TF_DOCS -->
+    {{ .Content }}
+    <!-- END_TF_DOCS -->
+
+settings:
+  anchor: true
+  color: true
+  default: true
+  description: true
+  escape: false
+  hide-empty: true
+  html: true
+  indent: 2
+  required: true
+  sensitive: true
+  type: true
+
+sort:
+  enabled: true
+  by: name
